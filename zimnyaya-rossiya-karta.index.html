@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Зимняя Россия: Пять природных миров — интерактивная карта</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,Arial;background:#eaf4fb;color:#102a43}
+header{background:linear-gradient(135deg,#d62828,#144a8a);color:#fff;padding:18px;text-align:center}
+h1{margin:0;font-size:24px} .sub{opacity:.95;margin-top:6px}
+.wrap{max-width:1100px;margin:14px auto;padding:0 12px 24px}
+.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 4px 18px #0002;margin:12px 0}
+svg{width:100%;height:auto;display:block;background:linear-gradient(#dff2ff,#f6fbff);border-radius:12px}
+.zone{cursor:pointer;stroke:#fff;stroke-width:3;transition:.2s} .zone:hover,.zone.sel{stroke:#d62828;stroke-width:4;filter:brightness(1.05)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+button{border:0;border-radius:999px;padding:9px 14px;font-weight:700;background:#eaf4fb;cursor:pointer}
+button.on{background:#d62828;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px} @media(max-width:760px){.grid{grid-template-columns:1fr}}
+.big{font-size:22px;font-weight:800;color:#144a8a} .clue{background:#fdf6e3;border:2px dashed #e6b800;border-radius:12px;padding:12px;margin:10px 0}
+input,textarea{width:100%;padding:10px;border:1.5px solid #bcd3e8;border-radius:10px;margin:6px 0}
+.checks label{display:block;margin:6px 0} .ok{color:#0a7a42;font-weight:800} .hide{display:none}
+.footer{text-align:right;font-weight:800;color:#144a8a}
+.star{fill:#ee2e24;stroke:#fff;stroke-width:2}
+</style></head><body>
+<header><h1>❄️ ЗИМНЯЯ РОССИЯ: ПЯТЬ ПРИРОДНЫХ МИРОВ</h1><div class="sub">Виртуальная экспедиция «Движения Первых» • #ПутешествияПервых</div></header>
+<div class="wrap">
+<div class="card">
+<div class="legend" id="legend"></div>
+<svg viewBox="0 0 1000 560" aria-label="Интерактивная карта России">
+<path d="M70 120 L220 60 L480 35 L720 55 L930 110 L960 260 L880 430 L640 520 L300 515 L110 430 L55 280 Z" fill="#fff" stroke="#144a8a" stroke-width="3"/>
+<g class="zone" data-i="0"><path d="M90 120 L220 70 L470 45 L710 65 L920 115 L930 180 L700 170 L420 150 L150 185 Z" fill="#7ed3f7"/><text x="500" y="115" text-anchor="middle" font-size="24" font-weight="bold" fill="#0b3d66">1. ТУНДРА</text><text x="500" y="140" text-anchor="middle" font-size="15">Северное сияние • белый медведь</text></g>
+<g class="zone" data-i="1"><path d="M150 185 L420 150 L700 170 L880 190 L840 300 L560 285 L280 300 Z" fill="#dceeff"/><path d="M250 250 l25-45 25 45 z M330 260 l25-45 25 45 z M500 245 l25-45 25 45 z" fill="#1f7a3a"/><text x="520" y="230" text-anchor="middle" font-size="24" font-weight="bold" fill="#0b3d66">2. ТАЙГА</text><text x="520" y="255" text-anchor="middle" font-size="15">Ели • соболь</text></g>
+<g class="zone" data-i="2"><path d="M280 300 L560 285 L840 300 L820 390 L560 400 L320 390 Z" fill="#fff3b0"/><text x="560" y="345" text-anchor="middle" font-size="24" font-weight="bold" fill="#7a5a00">3. СТЕПЬ</text><text x="560" y="370" text-anchor="middle" font-size="15">Снег • сайгак</text></g>
+<g class="zone" data-i="3"><path d="M320 390 L560 400 L820 390 L800 460 L540 475 L360 455 Z" fill="#d9c7ff"/><path d="M430 430 l55-65 55 65 z M580 435 l45-55 45 55 z" fill="#8a7ca8"/><text x="560" y="485" text-anchor="middle" font-size="16" font-weight="bold" fill="#3d2b6b">4. ГОРЫ • Эльбрус</text></g>
+<g class="zone" data-i="4"><path d="M790 390 L880 400 L900 470 L800 490 L760 440 Z" fill="#7ee0d2"/><text x="830" y="450" text-anchor="middle" font-size="17" font-weight="bold" fill="#054f4a">5. МОРЕ</text><text x="830" y="470" text-anchor="middle" font-size="12">чайки</text></g>
+<circle cx="500" cy="100" r="10" fill="#7ed3f7"/><circle cx="200" cy="95" r="6" fill="#fff"/><circle cx="760" cy="90" r="6" fill="#fff"/><circle cx="380" cy="80" r="5" fill="#fff"/>
+<path class="star" d="M900 70 l8 23 24 1 -19 15 6 24 -19-13 -19 13 6-24 -19-15 24-1 z"/>
+<text x="900" y="160" text-anchor="middle" font-weight="bold" fill="#d62828" font-size="16">ПЕРВЫХ</text>
+</svg>
+<p>Нажимайте на зоны карты или кнопки выше — откроется карточка с подсказками. Отгадайте место, затем проверьте себя!</p>
+</div>
+
+<div class="grid"><div class="card"><div class="big" id="title">Выберите природный мир</div><div id="emoji" style="font-size:44px">🗺️</div><p id="desc">Здесь появятся погода, растения и животные зимой.</p><div class="clue"><b>🔎 Подсказка для друзей:</b><div id="clue">Нажмите на зону.</div></div><div class="clue"><b>❓ Загадка:</b><div id="riddle"></div><input id="guess" placeholder="Как называется это место?"><button onclick="check()">Проверить ответ</button><div id="result"></div></div></div>
+<div class="card"><div class="big">🎄 Соберите свою открытку</div><p>Заполните и скачайте текст открытки для друзей.</p><input id="name" placeholder="Имя участника"><input id="place" placeholder="Ваше любимое место"><textarea id="wish" rows="3" placeholder="Новогоднее пожелание..."></textarea><button onclick="makeCard()">Создать открытку</button><button onclick="window.print()">Печать / PDF</button><div id="cardOut" style="margin-top:12px;background:#f6fbff;padding:12px;border-radius:12px"></div></div></div>
+
+<div class="footer">МБОУ Сеневская ООШ №21</div>
+</div>
+<script>
+const D=[
+{t:"Тундра — п-ов Ямал / Таймыр",e:"🦌",d:"Зима: −25…−35°C, метели, полярная ночь. Растения: карликовая берёза, мхи, лишайники. Животные: белый медведь, северный олень, песец.",c:"Северное сияние, вечная мерзлота, белый медведь, полярная ночь.",r:"Где зимой сияет небо, а медведь белый?",a:"тундра"},
+{t:"Тайга — Сибирь",e:"🌲",d:"Зима: −15…−25°C, много снега. Растения: сосна, ель, кедр, лиственница. Животные: соболь, лось, бурундук.",c:"Самый большой лес мира, соболь, кедровые орехи, −20°C.",r:"Где люди собирают кедровые орехи?",a:"тайга"},
+{t:"Степь — Калмыкия / Оренбург",e:"🐫",d:"Зима: −10…−20°C, ветры, мало снега. Растения: полынь, ковыль. Животные: сайгак, корсак, степной орёл.",c:"Бескрайняя равнина, сайгак, ковыль, сильные ветры.",r:"Где бежит сайгак по ковылю?",a:"степь"},
+{t:"Горы — Кавказ, Эльбрус",e:"🏔️",d:"Зима: −5…−15°C, снег, лавины. Растения: сосны, альпийские луга. Животные: тура, снежный барс, серна.",c:"Самая высокая гора России — Эльбрус (5642 м), туры, лавины.",r:"Где стоит Эльбрус?",a:"кавказ"},
+{t:"Побережье — Чёрное / Каспийское море",e:"🌊",d:"Зима: 0…−5°C, мягче и влажнее. Растения: кипарис, лавр. Животные: чайки, дельфины, тюлень у Каспия.",c:"Чайки, волны, дельфины, самая мягкая зима.",r:"Где зимой кричат чайки, а море не замерзает?",a:"море"}];
+let cur=-1; const lg=document.getElementById('legend');
+D.forEach((x,i)=>{let b=document.createElement('button');b.textContent=(i+1)+'. '+x.t.split('—')[0];b.onclick=()=>sel(i,b);lg.appendChild(b)});
+function sel(i,b){cur=i;document.querySelectorAll('button').forEach(x=>x.classList.remove('on'));if(b)b.classList.add('on');document.querySelectorAll('.zone').forEach(z=>z.classList.toggle('sel',+z.dataset.i===i));title.textContent=D[i].t;emoji.textContent=D[i].e;desc.textContent=D[i].d;clue.textContent=D[i].c;riddle.textContent=D[i].r;guess.value='';result.textContent=''}
+document.querySelectorAll('.zone').forEach(z=>z.onclick=()=>sel(+z.dataset.i,lg.children[+z.dataset.i]));
+function check(){if(cur<0)return result.textContent='Сначала выберите зону!';let v=guess.value.toLowerCase().trim();result.innerHTML=(v.includes(D[cur].a)?'<span class="ok">✅ Верно! Это '+D[cur].t+'</span>':'❌ Попробуйте ещё. Подсказка: '+D[cur].c)}
+function makeCard(){cardOut.innerHTML='<b>🎄 Новогодняя открытка-путеводитель</b><br>Участник: <b>'+(name.value||'___')+'</b><br>Любимое место: <b>'+(place.value||'___')+'</b><br>'+(wish.value||'С Новым годом! Пусть впереди будут новые открытия!')+'<br><br>#ПутешествияПервых • МБОУ Сеневская ООШ №21'}
+sel(0,lg.children[0]);
+</script></body></html>
